@@ -64,11 +64,8 @@ restorable, …). Hooks are Python/bash scripts in `hooks/`, wired in `settings.
   memory limit or holding unreaped children — never a session, shell, database or runtime).
   Per-machine settings are versioned in `mac/infra-heal/` and `evo/infra-heal/` and linked into
   `~/.config/infra-heal/` by `dotfiles install`; a healer with no config reports `off`, not healthy.
-- `infra-selftest` probes `memory` (free memory, zombie piles), `idle-sessions` (live Claude sessions
-  by time since their own transcript was written — reported, never ended) and `pi-gateway` (evo's
-  outside view of the house gateway). The Pi repairs itself: `pi/gateway-watchdog.sh`, every 5 min.
-- `gateway-alert` (evo, every 5 min): one Taildrop notice to the phone when the house gateway is down,
-  off the tailnet or degraded for two checks running, one when it is back; undelivered notices retry.
+- `infra-selftest` probes `memory` (free memory, zombie piles) and `idle-sessions` (live Claude sessions
+  by time since their own transcript was written — reported, never ended).
 - `infra-selftest` (daily on evo, on-demand here): gate canary, session-start budget, doc drift,
   command rot, telemetry live, hooks wired, conformance, healer round-trips.
 - `sentinel-advisor` (evo, every 4 h): advisory local-model flags only, never acts.
